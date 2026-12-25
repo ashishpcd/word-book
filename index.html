@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My word book</title>
+<meta name="claude:search" content="A vocabulary dictionary and word history. Type an English word to see its meaning, pronunciation, examples and synonyms, then revise saved words at the weekend.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eef0f5;--glass:rgba(255,255,255,.72);--card:#fff;--ink:#1d1d1f;--soft:#66666d;--line:#fff;--pen:#0062cc;--glow1:#d9ccff;--glow2:#c3e6ff;--shade:0 10px 30px rgba(50,60,110,.12),inset 0 1px 1px #fff;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101014;--glass:rgba(40,40,48,.72);--card:#24242b;--ink:#f5f5f7;--soft:#a9a9b2;--line:#3a3a44;--pen:#64adff;--glow1:#32265c;--glow2:#123a55;--shade:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101014;--glass:rgba(40,40,48,.72);--card:#24242b;--ink:#f5f5f7;--soft:#a9a9b2;--line:#3a3a44;--pen:#64adff;--glow1:#32265c;--glow2:#123a55;--shade:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;background:radial-gradient(circle at 0 0,var(--glow1),transparent 26rem),radial-gradient(circle at 100% 30%,var(--glow2),transparent 26rem),var(--bg)}
+main{max-width:38rem;margin:auto;padding:2.5rem 1rem}
+h1{margin:0 0 1.2rem;font-size:2.4rem;letter-spacing:-.03em;line-height:1.1}h2{margin:0;font-size:2rem;letter-spacing:-.02em}h3{margin:2.5rem 0 .5rem;letter-spacing:-.01em}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+#f{background:var(--glass);border:1px solid var(--line);border-radius:2rem;padding:.4rem;box-shadow:var(--shade);backdrop-filter:blur(20px)}
+input{font:inherit;color:var(--ink);max-width:100%}label{max-width:100%;min-width:0}#load{width:100%}
+@media(max-width:360px){#f .main{flex:1}h1{font-size:2rem}}
+#q{flex:1;min-width:9rem;padding:.65rem 1rem;border:0;border-radius:2rem;background:transparent}
+button,input::file-selector-button{font:inherit;font-weight:600;cursor:pointer;padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:2rem;background:var(--card);color:var(--pen);box-shadow:0 2px 8px rgba(50,60,110,.14)}
+button.main,button[aria-pressed="true"]{background:linear-gradient(135deg,#0071e3,#6e4ee0);border-color:transparent;color:#fff}
+#result:not(:empty){background:var(--glass);border:1px solid var(--line);border-radius:1.6rem;padding:1.4rem;margin-top:1rem;box-shadow:var(--shade);overflow-wrap:anywhere}
+.soft,#status,#note{color:var(--soft)}
+.item{position:relative;overflow:hidden;border-radius:1.2rem;margin:.6rem 0}
+.item>button{position:absolute;right:0;top:.55rem;width:5.5rem;background:#d70015;color:#fff;border:0}
+details{position:relative;background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1rem 1.2rem;min-height:3.8rem;overflow-wrap:anywhere;touch-action:pan-y;transition:transform .2s}
+summary{cursor:pointer;font-weight:700;user-select:none}
+.item.open details,.item:has(>button:focus-visible) details{transform:translateX(-6rem)}
+@media(prefers-reduced-motion:reduce){details{transition:none}}
+/* liquid glass */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,rgba(150,100,255,.45),transparent 30%),radial-gradient(circle at 80% 55%,rgba(0,180,255,.4),transparent 32%),radial-gradient(circle at 35% 85%,rgba(255,110,170,.35),transparent 30%);animation:flow 14s ease-in-out infinite alternate}
+@keyframes flow{to{transform:translate(4%,-5%) scale(1.15)}}
+#f,#result:not(:empty),details,button:not(.main):not([aria-pressed="true"]),input::file-selector-button{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.18));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 1px 1px 1px rgba(255,255,255,.9),inset -1px -1px 2px rgba(255,255,255,.35),0 8px 24px rgba(50,60,110,.16)}
+.item>button{opacity:0;transition:opacity .2s}.item.open>button,.item>button:focus-visible{opacity:1}
+.item>button:not(.main){background:#d70015;border:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#f,#result:not(:empty),details,button:not(.main):not([aria-pressed="true"]):not(.item>button)){background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-color:rgba(255,255,255,.18);box-shadow:inset 1px 1px 1px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"] :is(#f,#result:not(:empty),details,button:not(.main):not([aria-pressed="true"]):not(.item>button)){background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-color:rgba(255,255,255,.18);box-shadow:inset 1px 1px 1px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>My word book by Ash</h1>
+<form id="f" class="row"><input id="q" placeholder="Type an English word" maxlength="40" autocomplete="off" aria-label="English word" required><button class="main">Find meaning</button></form>
+<p id="status" role="status"></p>
+<section id="result"></section>
+<h3>Saved words</h3>
+<p class="soft">For weekend revision, say the meaning aloud, then tap the word to check. Slide a word left to delete it.</p>
+<div class="row"><button id="week" aria-pressed="true">Last 7 days</button><button id="all" aria-pressed="false">All words</button></div>
+<div id="list"></div>
+<h3>Backup</h3>
+<p class="soft">Download a copy every weekend. If your words are lost, restore them from that file.</p>
+<div class="row"><button id="save" type="button">Download all words</button><button id="month" type="button">Download last 30 days</button><label>Restore from file <input id="load" type="file" accept=".json"></label></div>
+<p id="note" role="status"></p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+let words={},onlyWeek=true,col=null,ai=null;
+try{words=JSON.parse(localStorage.getItem("words"))||{}}catch(e){}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function details(box,w){
+  box.append(el("p",[w.part,w.say].filter(Boolean).join(", "),"soft"));
+  if(window.speechSynthesis){const s=el("button","🔊 Hear it");s.type="button";
+    s.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.word);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)};box.append(s)}
+  box.append(el("p",w.meaning));
+  if(w.example)box.append(el("p","Example: "+w.example));
+  if(w.synonyms)box.append(el("p","Similar words: "+w.synonyms));
+  if(w.antonyms)box.append(el("p","Opposite words: "+w.antonyms));
+  if(w.malayalam){const m=el("p","മലയാളം: "+w.malayalam);m.lang="ml";box.append(m)}
+}
+function show(w){$("result").replaceChildren(el("h2",w.word));details($("result"),w)}
+function local(){try{localStorage.setItem("words",JSON.stringify(words))}catch(e){}}
+function draw(){
+  const items=Object.entries(words).filter(([,w])=>!onlyWeek||Date.now()-w.at<6048e5).sort((a,b)=>b[1].at-a[1].at);
+  $("list").replaceChildren(...items.map(([k,w])=>{
+    const d=document.createElement("details"),b=el("button","Delete"),row=document.createElement("div");
+    row.className="item";b.setAttribute("aria-label","Delete "+w.word);
+    d.append(el("summary",w.word));details(d,w);row.append(b,d);
+    let x=null,dx=0;
+    d.onpointerdown=e=>{x=e.clientX;dx=0};
+    d.onpointermove=e=>{if(x!==null)dx=e.clientX-x};
+    d.onpointerup=()=>{if(dx<-40)row.classList.add("open");else if(dx>40)row.classList.remove("open");x=null};
+    d.onpointercancel=()=>{x=null};
+    d.onclick=e=>{if(Math.abs(dx)>40)e.preventDefault();dx=0};
+    b.onclick=async()=>{try{if(col)await col.doc(k).delete();delete words[k];local();draw()}catch(e){$("status").textContent="Could not remove the word. Try again."}};
+    return row}));
+  if(!items.length)$("list").append(el("p","No words here yet. Search for one above.","soft"));
+}
+for(const id of ["week","all"])$(id).onclick=()=>{onlyWeek=id==="week";$("week").setAttribute("aria-pressed",onlyWeek);$("all").setAttribute("aria-pressed",!onlyWeek);draw()};
+async function get(url){
+  const r=await fetch(url,{signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Object.assign(new Error("request failed"),{status:r.status});
+  return r.json();
+}
+const uniq=a=>[...new Set(a)].slice(0,6).join(", ");
+async function define(q){
+  try{
+    const e=(await get("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(q)))[0],m=e.meanings;
+    return {word:e.word,part:m[0].partOfSpeech,say:e.phonetic||((e.phonetics||[]).find(p=>p.text)||{}).text||"",
+      meaning:m.slice(0,3).map(x=>x.definitions[0].definition).join(" / "),
+      example:(m.flatMap(x=>x.definitions).find(d=>d.example)||{}).example||"",
+      synonyms:uniq(m.flatMap(x=>x.synonyms||[])),antonyms:uniq(m.flatMap(x=>x.antonyms||[]))};
+  }catch(err){}
+  const d=(await get("https://api.datamuse.com/words?md=d&max=1&sp="+encodeURIComponent(q)))[0];
+  if(!d||d.word!==q||!d.defs)return null;
+  const [part,meaning]=d.defs[0].split("\t");
+  return {word:d.word,part:({n:"noun",v:"verb",adj:"adjective",adv:"adverb"})[part]||"",say:"",meaning,example:"",synonyms:"",antonyms:""};
+}
+async function malayalam(q){
+  try{const r=await get("https://api.mymemory.translated.net/get?langpair=en|ml&q="+encodeURIComponent(q));
+    const t=r.responseData.translatedText;
+    return Number(r.responseStatus)===200&&/[\u0D00-\u0D7F]/.test(t)?t:"";
+  }catch(e){return ""}
+}
+async function suggest(q){
+  const list=(await get("https://api.datamuse.com/sug?max=6&s="+encodeURIComponent(q))).map(x=>x.word).filter(x=>x!==q).slice(0,3);
+  $("status").textContent=list.length?"Check the spelling. Did you mean one of these?":"No English word found. Check the spelling.";
+  if(!list.length)return;
+  const row=el("div","","row");
+  row.append(...list.map(x=>{const b=el("button",x);b.type="button";b.onclick=()=>{$("q").value=x;$("f").requestSubmit()};return b}));
+  $("result").append(row);
+}
+$("f").onsubmit=async e=>{
+  e.preventDefault();
+  const q=$("q").value.trim().toLowerCase(),key=q.replace(/[^a-z-]+/g,"_"),btn=$("f").querySelector("button");
+  if(!q)return;
+  btn.disabled=true;$("status").textContent="Looking up…";$("result").replaceChildren();
+  try{
+    let w=words[key];
+    if(!w||!w.malayalam){
+      try{
+        const found=await define(q);
+        if(found)w={...found,malayalam:await malayalam(q)};
+        else if(!w){await suggest(q);return}
+      }catch(x){if(!w)throw x}
+    }
+    w={...w,at:Date.now()};show(w);$("status").textContent="";
+    words[key]=w;local();draw();
+  }catch(x){$("status").textContent="Could not reach the dictionary. Check your internet and try again."}
+  finally{btn.disabled=false}
+};
+$("save").onclick=$("month").onclick=async e=>{
+  const recent=e.currentTarget.id==="month";
+  const picked=Object.entries(words).filter(([,w])=>!recent||Date.now()-w.at<2592e6);
+  if(!picked.length){$("note").textContent="No words to back up yet.";return}
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(picked))],{type:"application/json"}));
+  link.download=recent?"my-words-last-30-days.json":"my-words.json";
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  $("note").textContent=picked.length+" words sent to your downloads.";
+};
+$("load").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  let n=0;
+  try{
+    for(const [k,v] of Object.entries(JSON.parse(await file.text()))){
+      if(!/^[a-z_-]+$/.test(k)||!v||!v.word||words[k])continue;
+      const w={at:Number(v.at)||Date.now()};
+      for(const f of ["word","part","say","meaning","example","synonyms","antonyms","malayalam"])w[f]=String(v[f]||"");
+      if(col)await col.doc(k).set(w);
+      words[k]=w;n++;
+    }
+    local();draw();$("note").textContent=n+" words restored.";
+  }catch(x){draw();$("note").textContent="Restore stopped after "+n+" words. Choose a backup file and try again."}
+  e.target.value="";
+};
+draw();
+</script>
+</body>
+</html>
